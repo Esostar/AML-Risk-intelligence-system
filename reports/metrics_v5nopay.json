@@ -1,0 +1,262 @@
+{
+  "full_model": {
+    "tag": "full_features",
+    "n_features": 40,
+    "best_iterations": 700,
+    "val_pr_auc": 0.5575728056382835,
+    "test_pr_auc": 0.6524453062796616,
+    "test_roc_auc": 0.9785422282862,
+    "test_base_rate": 0.0017694601226510588,
+    "threshold_from_val": 0.6935862808860881,
+    "test_precision": 0.8089430894308943,
+    "test_recall": 0.55370061213133,
+    "test_alerts": 1230,
+    "test_alerts_per_day": 122.95730649080181,
+    "budget_table": [
+      {
+        "budget_fraction": 0.0001,
+        "alerts": 101,
+        "alerts_per_day": 10.1,
+        "precision": 1.0,
+        "recall": 0.0562047857540345,
+        "lift": 565.1441291040624
+      },
+      {
+        "budget_fraction": 0.0005,
+        "alerts": 507,
+        "alerts_per_day": 50.7,
+        "precision": 0.9861932938856016,
+        "recall": 0.27824151363383415,
+        "lift": 557.341350201245
+      },
+      {
+        "budget_fraction": 0.001,
+        "alerts": 1015,
+        "alerts_per_day": 101.5,
+        "precision": 0.896551724137931,
+        "recall": 0.5063995548135782,
+        "lift": 506.6809433346766
+      },
+      {
+        "budget_fraction": 0.005,
+        "alerts": 5077,
+        "alerts_per_day": 507.5,
+        "precision": 0.26078392751624974,
+        "recall": 0.7367835281023929,
+        "lift": 147.3805056005079
+      },
+      {
+        "budget_fraction": 0.01,
+        "alerts": 10155,
+        "alerts_per_day": 1015.1,
+        "precision": 0.14042343673067453,
+        "recall": 0.7935447968836951,
+        "lift": 79.35948085695647
+      }
+    ],
+    "calibration": {
+      "mean_pred_raw": 0.0024368606416460986,
+      "mean_pred_calibrated": 0.0018119995022250978,
+      "observed_rate": 0.0017694601226510588,
+      "brier_raw": 0.0010333694847074377,
+      "brier_calibrated": 0.0008747119957370257
+    },
+    "bootstrap_95ci": {
+      "pr_auc": [
+        0.6349046655745569,
+        0.6729972517481776
+      ],
+      "precision": [
+        0.7875663208353543,
+        0.8337520253605696
+      ],
+      "recall": [
+        0.5360970078394136,
+        0.5792278688037479
+      ]
+    }
+  },
+  "permutation_importance_val_subsample": [
+    {
+      "feature": "new_pair",
+      "drop_in_pr_auc": 0.5448918837326004
+    },
+    {
+      "feature": "amt_z_currency",
+      "drop_in_pr_auc": 0.17812819933862223
+    },
+    {
+      "feature": "s_match_inflow_1h",
+      "drop_in_pr_auc": 0.1301127921913291
+    },
+    {
+      "feature": "s_gap_sec",
+      "drop_in_pr_auc": 0.06496317935060054
+    },
+    {
+      "feature": "s_burst_1h_of_24h",
+      "drop_in_pr_auc": 0.06375873908463688
+    },
+    {
+      "feature": "d_recv_24h",
+      "drop_in_pr_auc": 0.04775927183428482
+    },
+    {
+      "feature": "round_trip_prior",
+      "drop_in_pr_auc": 0.03889015369074478
+    },
+    {
+      "feature": "pay_currency",
+      "drop_in_pr_auc": 0.03366672779092036
+    },
+    {
+      "feature": "s_prior_recv_count",
+      "drop_in_pr_auc": 0.031543635892766174
+    },
+    {
+      "feature": "fan_out_ratio",
+      "drop_in_pr_auc": 0.024960016717732587
+    },
+    {
+      "feature": "d_prior_sent_count",
+      "drop_in_pr_auc": 0.021603686279432988
+    },
+    {
+      "feature": "d_unique_send_prior",
+      "drop_in_pr_auc": 0.01993246544577354
+    },
+    {
+      "feature": "d_recv_10m",
+      "drop_in_pr_auc": 0.017357388406079404
+    },
+    {
+      "feature": "amt_vs_s_mean",
+      "drop_in_pr_auc": 0.01616716664470456
+    },
+    {
+      "feature": "s_flow_ratio",
+      "drop_in_pr_auc": 0.015132778445770989
+    },
+    {
+      "feature": "s_sent_24h",
+      "drop_in_pr_auc": 0.013824568044407237
+    },
+    {
+      "feature": "s_sent_10m",
+      "drop_in_pr_auc": 0.011797928222046172
+    },
+    {
+      "feature": "s_prior_recv_amt",
+      "drop_in_pr_auc": 0.010953215210359524
+    },
+    {
+      "feature": "s_prior_count",
+      "drop_in_pr_auc": 0.009714455791786572
+    },
+    {
+      "feature": "s_match_inflow_24h",
+      "drop_in_pr_auc": 0.007467083507460319
+    },
+    {
+      "feature": "s_fwd_ratio_1h",
+      "drop_in_pr_auc": 0.006295405486058558
+    },
+    {
+      "feature": "log_amount",
+      "drop_in_pr_auc": 0.006260870975648129
+    },
+    {
+      "feature": "d_recv_1h",
+      "drop_in_pr_auc": 0.0052465568413825325
+    },
+    {
+      "feature": "d_prior_mean",
+      "drop_in_pr_auc": 0.0051133604631994345
+    },
+    {
+      "feature": "s_unique_recv_prior",
+      "drop_in_pr_auc": 0.004851671466698922
+    },
+    {
+      "feature": "s_fwd_ratio_24h",
+      "drop_in_pr_auc": 0.004754718357144694
+    },
+    {
+      "feature": "s_sent_1h",
+      "drop_in_pr_auc": 0.0039001256733635823
+    },
+    {
+      "feature": "d_sent_24h",
+      "drop_in_pr_auc": 0.0031451867892526484
+    },
+    {
+      "feature": "d_prior_count",
+      "drop_in_pr_auc": 0.002537188968900539
+    },
+    {
+      "feature": "s_recv_10m",
+      "drop_in_pr_auc": 0.002495824181142877
+    },
+    {
+      "feature": "recv_currency",
+      "drop_in_pr_auc": 0.002150727212685055
+    },
+    {
+      "feature": "self_transfer",
+      "drop_in_pr_auc": 0.0014482405067592536
+    },
+    {
+      "feature": "s_prior_mean",
+      "drop_in_pr_auc": 0.0013409065665897686
+    },
+    {
+      "feature": "d_sent_10m",
+      "drop_in_pr_auc": 0.0010812455336964844
+    },
+    {
+      "feature": "cross_bank",
+      "drop_in_pr_auc": 0.00018179533397659023
+    },
+    {
+      "feature": "same_currency",
+      "drop_in_pr_auc": 0.00016674855741523795
+    },
+    {
+      "feature": "amount_ratio_log",
+      "drop_in_pr_auc": 0.0
+    },
+    {
+      "feature": "s_recv_1h",
+      "drop_in_pr_auc": -0.0003379371515447316
+    },
+    {
+      "feature": "d_sent_1h",
+      "drop_in_pr_auc": -0.0003491173597482226
+    },
+    {
+      "feature": "s_recv_24h",
+      "drop_in_pr_auc": -0.004407091839873312
+    }
+  ],
+  "environment": {
+    "python": "3.9.13",
+    "sklearn": "1.6.1",
+    "pandas": "2.3.0+4.g1dfc98e16a",
+    "numpy": "2.0.2"
+  },
+  "params": {
+    "inp": "data/processed/features.parquet",
+    "iters": 700,
+    "lr": 0.1,
+    "pos_weight": 10.0,
+    "perm_negatives": 200000,
+    "ablation": false,
+    "drop": [
+      "dow",
+      "hour",
+      "payment_format"
+    ],
+    "tag": "v5nopay",
+    "bootstrap": 100
+  }
+}

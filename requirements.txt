@@ -1,0 +1,9 @@
+# Results in this repo were produced with scikit-learn 1.6.1 and numpy 2.0.2.
+# Use Python 3.11 or 3.12. After a successful run, capture your exact environment with:
+#   pip freeze > requirements-lock.txt
+pandas==2.2.3
+numpy==2.0.2
+scikit-learn==1.6.1
+pyarrow==17.0.0
+matplotlib==3.9.2
+joblib==1.4.2

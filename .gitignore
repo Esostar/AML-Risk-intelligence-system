@@ -1,0 +1,7 @@
+data/raw/
+data/interim/
+data/processed/
+models/
+__pycache__/
+.ipynb_checkpoints/
+.env
