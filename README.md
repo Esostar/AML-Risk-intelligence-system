@@ -13,7 +13,7 @@ features, calibrated probabilities, business metrics, and a reason for every ale
 [![AML Risk Console](docs/images/console.png)](https://esostar.github.io/AML-Risk-intelligence-system/)
 
 - **Always-on page (GitHub Pages):** https://esostar.github.io/AML-Risk-intelligence-system/
-- **Streamlit app (may take about 30 seconds to wake up after inactivity):** https://YOUR-APP-NAME.streamlit.app
+- **Streamlit app (may take about 30 seconds to wake up after inactivity):** https://aml-risk-intelligence-system.streamlit.app/
 
 Both show the same console: headline metrics with confidence intervals, an alert-budget explorer, and a queue of
 flagged transactions with plain-English reasons and escalate / review / dismiss actions. All data is synthetic.
