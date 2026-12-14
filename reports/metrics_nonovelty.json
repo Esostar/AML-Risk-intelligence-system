@@ -1,0 +1,236 @@
+{
+  "full_model": {
+    "tag": "full_features",
+    "n_features": 36,
+    "best_iterations": 700,
+    "val_pr_auc": 0.39620477358355166,
+    "test_pr_auc": 0.32731689134934117,
+    "test_roc_auc": 0.9446315572950704,
+    "test_base_rate": 0.0017694601226510588,
+    "threshold_from_val": 0.5983890249633238,
+    "test_precision": 0.4725634725634726,
+    "test_recall": 0.32109070673344464,
+    "test_alerts": 1221,
+    "test_alerts_per_day": 122.05761888233253,
+    "budget_table": [
+      {
+        "budget_fraction": 0.0001,
+        "alerts": 101,
+        "alerts_per_day": 10.1,
+        "precision": 0.9702970297029703,
+        "recall": 0.054535336672231496,
+        "lift": 548.3576698237437
+      },
+      {
+        "budget_fraction": 0.0005,
+        "alerts": 507,
+        "alerts_per_day": 50.7,
+        "precision": 0.7554240631163708,
+        "recall": 0.21313299944351696,
+        "lift": 426.9234742541536
+      },
+      {
+        "budget_fraction": 0.001,
+        "alerts": 1015,
+        "alerts_per_day": 101.5,
+        "precision": 0.5310344827586206,
+        "recall": 0.29994435169727324,
+        "lift": 300.1110202828469
+      },
+      {
+        "budget_fraction": 0.005,
+        "alerts": 5077,
+        "alerts_per_day": 507.5,
+        "precision": 0.17195194012211937,
+        "recall": 0.48580968280467446,
+        "lift": 97.17762944806903
+      },
+      {
+        "budget_fraction": 0.01,
+        "alerts": 10155,
+        "alerts_per_day": 1015.1,
+        "precision": 0.10103397341211226,
+        "recall": 0.5709515859766278,
+        "lift": 57.098756913911174
+      }
+    ],
+    "calibration": {
+      "mean_pred_raw": 0.002912307490925684,
+      "mean_pred_calibrated": 0.0017628482702070113,
+      "observed_rate": 0.0017694601226510588,
+      "brier_raw": 0.0017612876975935839,
+      "brier_calibrated": 0.0014109732947839564
+    }
+  },
+  "permutation_importance_val_subsample": [
+    {
+      "feature": "s_gap_sec",
+      "drop_in_pr_auc": 0.2827858577334012
+    },
+    {
+      "feature": "s_match_inflow_1h",
+      "drop_in_pr_auc": 0.2461087889067091
+    },
+    {
+      "feature": "amt_z_currency",
+      "drop_in_pr_auc": 0.19921270069518848
+    },
+    {
+      "feature": "s_prior_count",
+      "drop_in_pr_auc": 0.14396044887194456
+    },
+    {
+      "feature": "d_prior_count",
+      "drop_in_pr_auc": 0.06273092071191494
+    },
+    {
+      "feature": "pay_currency",
+      "drop_in_pr_auc": 0.04769284407923713
+    },
+    {
+      "feature": "round_trip_prior",
+      "drop_in_pr_auc": 0.04360213188386323
+    },
+    {
+      "feature": "amt_vs_s_mean",
+      "drop_in_pr_auc": 0.03601216579030079
+    },
+    {
+      "feature": "d_recv_24h",
+      "drop_in_pr_auc": 0.03262375826387309
+    },
+    {
+      "feature": "d_prior_sent_count",
+      "drop_in_pr_auc": 0.0294284596713853
+    },
+    {
+      "feature": "d_prior_mean",
+      "drop_in_pr_auc": 0.02427140778524528
+    },
+    {
+      "feature": "s_prior_recv_count",
+      "drop_in_pr_auc": 0.021579387144521605
+    },
+    {
+      "feature": "d_recv_1h",
+      "drop_in_pr_auc": 0.02115467649740843
+    },
+    {
+      "feature": "s_match_inflow_24h",
+      "drop_in_pr_auc": 0.01738731012161791
+    },
+    {
+      "feature": "log_amount",
+      "drop_in_pr_auc": 0.01725387808616848
+    },
+    {
+      "feature": "d_recv_10m",
+      "drop_in_pr_auc": 0.016926552045530396
+    },
+    {
+      "feature": "s_prior_recv_amt",
+      "drop_in_pr_auc": 0.01566978773525803
+    },
+    {
+      "feature": "s_sent_24h",
+      "drop_in_pr_auc": 0.012191425492939834
+    },
+    {
+      "feature": "s_flow_ratio",
+      "drop_in_pr_auc": 0.010205352831327027
+    },
+    {
+      "feature": "s_recv_1h",
+      "drop_in_pr_auc": 0.009867649223653721
+    },
+    {
+      "feature": "s_burst_1h_of_24h",
+      "drop_in_pr_auc": 0.009167607670697131
+    },
+    {
+      "feature": "d_sent_24h",
+      "drop_in_pr_auc": 0.009015163855957464
+    },
+    {
+      "feature": "s_prior_mean",
+      "drop_in_pr_auc": 0.007826896406080808
+    },
+    {
+      "feature": "s_fwd_ratio_1h",
+      "drop_in_pr_auc": 0.005759434685418581
+    },
+    {
+      "feature": "recv_currency",
+      "drop_in_pr_auc": 0.004410624429904919
+    },
+    {
+      "feature": "s_fwd_ratio_24h",
+      "drop_in_pr_auc": 0.0038545689528020808
+    },
+    {
+      "feature": "same_currency",
+      "drop_in_pr_auc": 0.0032881684415373056
+    },
+    {
+      "feature": "self_transfer",
+      "drop_in_pr_auc": 0.003221341809521087
+    },
+    {
+      "feature": "d_sent_10m",
+      "drop_in_pr_auc": 0.0010359121336535788
+    },
+    {
+      "feature": "s_sent_10m",
+      "drop_in_pr_auc": 0.000945356817684447
+    },
+    {
+      "feature": "s_recv_10m",
+      "drop_in_pr_auc": 0.0004048945751893296
+    },
+    {
+      "feature": "cross_bank",
+      "drop_in_pr_auc": 3.537529364927572e-05
+    },
+    {
+      "feature": "amount_ratio_log",
+      "drop_in_pr_auc": 0.0
+    },
+    {
+      "feature": "d_sent_1h",
+      "drop_in_pr_auc": -0.0010427296393391943
+    },
+    {
+      "feature": "s_sent_1h",
+      "drop_in_pr_auc": -0.0012241433788849527
+    },
+    {
+      "feature": "s_recv_24h",
+      "drop_in_pr_auc": -0.0017398089767289477
+    }
+  ],
+  "environment": {
+    "python": "3.9.13",
+    "sklearn": "1.6.1",
+    "pandas": "2.3.0+4.g1dfc98e16a",
+    "numpy": "2.0.2"
+  },
+  "params": {
+    "inp": "data/processed/features.parquet",
+    "iters": 700,
+    "lr": 0.1,
+    "pos_weight": 10.0,
+    "perm_negatives": 200000,
+    "ablation": false,
+    "drop": [
+      "dow",
+      "hour",
+      "payment_format",
+      "new_pair",
+      "s_unique_recv_prior",
+      "fan_out_ratio",
+      "d_unique_send_prior"
+    ],
+    "tag": "nonovelty",
+    "bootstrap": 0
+  }
+}

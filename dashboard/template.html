@@ -44,6 +44,8 @@ img.pr{width:100%;height:auto;border:1px solid var(--line);border-radius:8px;bac
 table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{text-align:left;padding:.45rem .5rem;border-bottom:1px solid var(--line)}
 .scroll{overflow-x:auto}ul.lim{margin:0;padding-left:1.1rem;max-width:50rem}ul.lim li{margin:.4rem 0}
 footer{padding:2rem 0;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+.cap{font-size:.85rem;color:var(--muted);margin:.2rem 0 .4rem}.chart h3{font-size:1.1rem;margin:0 0 .3rem}svg text{font-family:"Instrument Sans",system-ui,sans-serif;font-size:11px;fill:var(--muted)}
+.chart svg{width:100%;height:auto;display:block}.gap{margin-top:1.5rem}
 @media (max-width:820px){.tiles{grid-template-columns:1fr 1fr}.grid2,.queue{grid-template-columns:1fr}.panel{position:static}}
 </style>
 </head>
@@ -55,6 +57,14 @@ footer{padding:2rem 0;color:var(--muted);font-size:.88rem;border-top:1px solid v
 <section id="metrics" aria-labelledby="m-h"><h2 id="m-h">How it performs on future data</h2>
 <div class="tiles" id="tiles"></div>
 <p class="note" id="splitnote"></p></section>
+
+<section id="data" aria-labelledby="d-h" hidden><h2 id="d-h">What the data looks like</h2>
+<p class="note" style="margin:0 0 1rem">Analysis of the training and validation periods only. The test period was not inspected.</p>
+<div class="tiles" id="dtiles"></div>
+<div class="grid2 gap"><div class="chart"><h3>Laundering cases and transaction volume, by day</h3><p class="cap">Grey bars: all transactions. Line: laundering cases. Cases stay steady while volume swings, so the laundering rate moves mostly with volume.</p><div id="c1"></div></div>
+<div class="chart"><h3>Where laundering happens</h3><p class="cap">Share of all transactions against share of laundering cases, by payment format.</p><div id="c2"></div></div></div>
+<div class="grid2 gap"><div class="chart"><h3>First payments between two accounts, by day</h3><p class="cap">Normal transactions become repeat payments as history builds up, so this signal is much stronger later in the data.</p><div id="c3"></div></div>
+<div><h3 style="font-size:1.1rem;margin:0 0 .5rem">Findings that shaped the model</h3><ul class="lim" id="finds" style="padding-left:1.1rem"></ul></div></div></section>
 
 <section id="budget" aria-labelledby="b-h"><h2 id="b-h">Pick an alert volume</h2>
 <p class="note" style="margin:0 0 .8rem">Analysts can only review so many alerts. Choose how many your team can handle and see what that buys.</p>
@@ -75,6 +85,7 @@ footer{padding:2rem 0;color:var(--muted);font-size:.88rem;border-top:1px solid v
 <li><b>Synthetic data.</b> Real-world performance is unknown. The next step is a backtest on a lender’s own data.</li>
 <li><b>One payment format.</b> Almost everything the model catches is ACH. It catches almost none of the cheque, card, cash and Bitcoin laundering, about 8% of cases.</li>
 <li><b>Account view is weaker than the transaction view.</b> 51.3% of laundering accounts got at least one alert, and 72.3% of alerted accounts were laundering accounts.</li>
+<li><b>Heavy reliance on counterparty history.</b> Without the four counterparty-history features, test PR-AUC falls from 0.652 to 0.327 (about 185 times random), and precision and recall at the chosen alert volume fall to about 0.47 and 0.32.</li>
 <li><b>Easy counterparty signal.</b> Normal accounts here rarely pay new counterparties, which makes “first payment between these accounts” unusually strong.</li>
 <li><b>Test period reused.</b> The test period was inspected during development, so figures are mildly optimistic.</li>
 <li><b>Decision support only.</b> Scores route cases to people. They should never freeze an account on their own.</li>
@@ -134,6 +145,29 @@ function drawPanel(){
 $("filt").onchange=()=>{drawList();drawPanel()};$("gt").onchange=drawPanel;
 drawList();drawPanel();
 $("freq").innerHTML=D.freq.map(f=>`<div class="meter"><label><span>${f[0]}</span><span>${pct(f[1],0)}</span></label><div class="bar"><i style="width:${f[1]*100}%"></i></div></div>`).join("");
+
+if(D.eda){
+ const E=D.eda,o=E.overview,cb=E.class_balance;$("data").hidden=false;
+ $("dtiles").innerHTML=[[(o.rows/1e6).toFixed(2)+"M","transactions analysed"],[(o.accounts/1e3).toFixed(0)+"k","accounts"],[cb.positives.toLocaleString(),"laundering cases ("+pct(cb.rate,2)+")"],[o.start.slice(5,10)+" to "+o.end.slice(5,10),"period analysed (2022)"]].map(t=>`<div class="tile"><b>${t[0]}</b><span>${t[1]}</span></div>`).join("");
+ const W=380,H=230,L=46,R=46,T=22,B=34,iw=W-L-R,ih=H-T-B;
+ // chart 1: volume bars + laundering line
+ const dd=cb.daily,mv=Math.max(...dd.map(d=>d.volume)),mp=Math.max(...dd.map(d=>d.positives))*1.2,bw=iw/dd.length;
+ let c1=dd.map((d,i)=>{const h=d.volume/mv*ih;return `<rect x="${L+i*bw+bw*.15}" y="${T+ih-h}" width="${bw*.7}" height="${h}" style="fill:var(--line)"/><text x="${L+i*bw+bw/2}" y="${H-16}" text-anchor="middle">${d.day.slice(5)}</text>`}).join("");
+ c1+=`<polyline fill="none" style="stroke:var(--accent)" stroke-width="2.5" points="${dd.map((d,i)=>(L+i*bw+bw/2)+","+(T+ih-d.positives/mp*ih)).join(" ")}"/>`+dd.map((d,i)=>`<circle cx="${L+i*bw+bw/2}" cy="${T+ih-d.positives/mp*ih}" r="3.5" style="fill:var(--accent)"/>`).join("");
+ c1+=`<text x="${L-6}" y="${T+4}" text-anchor="end">${(mv/1e6).toFixed(1)}M</text><text x="${L-6}" y="${T+ih}" text-anchor="end">0</text><text x="${W-R+6}" y="${T+4}">${Math.round(mp)}</text><text x="${W-R+6}" y="${T+ih}">0</text><text x="${L}" y="12">transactions</text><text x="${W-R}" y="12" text-anchor="end">laundering cases</text>`;
+ $("c1").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Daily transaction volume as bars and laundering cases as a line">${c1}</svg>`;
+ // chart 2: grouped bars by payment format
+ const fm=Object.entries(E.by_payment_format).sort((a,b)=>b[1].share_of_positives-a[1].share_of_positives),rh=26,H2=fm.length*rh+34,L2=92,iw2=W-L2-48;
+ let c2=fm.map(([k,v],i)=>{const y=24+i*rh;return `<text x="${L2-6}" y="${y+13}" text-anchor="end">${k}</text><rect x="${L2}" y="${y}" width="${Math.max(v.share_of_rows*iw2,1)}" height="9" style="fill:var(--line)"/><rect x="${L2}" y="${y+10}" width="${Math.max(v.share_of_positives*iw2,1)}" height="9" style="fill:var(--accent)"/><text x="${L2+Math.max(v.share_of_positives,v.share_of_rows)*iw2+5}" y="${y+16}">${pct(v.share_of_positives,0)}</text>`}).join("");
+ c2+=`<rect x="${L2}" y="2" width="10" height="8" style="fill:var(--line)"/><text x="${L2+14}" y="10">all transactions</text><rect x="${L2+110}" y="2" width="10" height="8" style="fill:var(--accent)"/><text x="${L2+124}" y="10">laundering cases</text>`;
+ $("c2").innerHTML=`<svg viewBox="0 0 ${W} ${H2}" role="img" aria-label="Share of transactions and share of laundering cases by payment format">${c2}</svg>`;
+ // chart 3: new-pair rate by day
+ const np=E.new_pair_by_day,sx=i=>L+(np.length>1?i/(np.length-1):0)*iw,sy=v=>T+ih-v*ih;
+ const line=(k,col)=>`<polyline fill="none" style="stroke:${col}" stroke-width="2.5" points="${np.map((d,i)=>sx(i)+","+sy(d[k]||0)).join(" ")}"/>`+np.map((d,i)=>`<circle cx="${sx(i)}" cy="${sy(d[k]||0)}" r="3.5" style="fill:${col}"/>`).join("");
+ let c3=[0,.5,1].map(v=>`<line x1="${L}" x2="${W-R}" y1="${sy(v)}" y2="${sy(v)}" style="stroke:var(--line)"/><text x="${L-6}" y="${sy(v)+4}" text-anchor="end">${v*100}%</text>`).join("")+np.map((d,i)=>`<text x="${sx(i)}" y="${H-16}" text-anchor="middle">${d.day.slice(5)}</text>`).join("")+line("normal","var(--muted)")+line("positive","var(--accent)")+`<text x="${L+6}" y="${sy(.62)}">normal</text><text x="${L+6}" y="${sy(.93)}" style="fill:var(--accent)">laundering</text>`;
+ $("c3").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Share of first payments between two accounts, by day, for normal and laundering transactions">${c3}</svg>`;
+ $("finds").innerHTML=E.findings.map(f=>`<li>${f}</li>`).join("");
+}
 </script>
 </body>
 </html>

@@ -37,6 +37,7 @@ IBM AMLworld **HI-Small**, a public **synthetic** dataset. Split by time:
 
 Intervals come from resampling test transactions and are optimistic because accounts are correlated.
 - **Account-level (test period):** 51.3% of laundering accounts received at least one alert; 72.3% of alerted accounts were laundering accounts.
+- **Without counterparty-history features** (new_pair, s_unique_recv_prior, fan_out_ratio, d_unique_send_prior; retrained): PR-AUC 0.327 (185x random), precision 0.473, recall 0.321, about 122 alerts/day (no confidence interval computed). Roughly half of the headline performance depends on these features.
 
 ## Intended use
 Prioritising transactions for analyst review. Every alert should carry its reasons (see `src/explain.py`)
@@ -45,8 +46,11 @@ and be reviewable and overridable by a person.
 ## Limitations
 - **Synthetic data.** Real-world performance is unknown and will differ.
 - **Format dependence.** Nearly all laundering the model detects uses one payment format (ACH); it detects almost none of the laundering in other formats (cheque, card, cash, Bitcoin), about 8% of cases.
+- **Heavy reliance on counterparty history.** Removing the counterparty-history features roughly halves test PR-AUC (see Performance), and other features still partly encode the same information.
 - **Unrealistic counterparty behaviour.** Normal accounts in the dataset rarely pay new counterparties, which makes "new counterparty" an unusually strong signal.
 - **Transaction-level labels.** Account-level detection is lower than it looks: see `src/error_analysis.py` output.
+- **Base-rate dependence.** The laundering share is 0.075% in training and 0.177% in the test period, so precision figures hold for that base rate and would be lower at lower base rates.
+- **Period-dependent counterparty signal.** Early in the data most payments between two accounts are first-time payments (61% of normal transactions on day 1, 5% by day 8), so signals built on counterparty history are stronger in later periods, including the test period. See `docs/EDA.md`.
 - **Test set reuse.** The test period was inspected during development, so reported figures are mildly optimistic.
 - **Currencies are not converted;** amounts are only compared within a currency.
 - **No fairness assessment** is possible: the data has no customer attributes.

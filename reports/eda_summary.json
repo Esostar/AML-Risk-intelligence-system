@@ -1,0 +1,305 @@
+{
+  "analysed_splits": [
+    "train",
+    "val"
+  ],
+  "label_name": "laundering",
+  "overview": {
+    "rows": 4062781,
+    "start": "2022-09-01 00:00:00",
+    "end": "2022-09-08 16:12:00",
+    "accounts": 513888,
+    "columns": [
+      "from_bank",
+      "to_bank",
+      "amount_received",
+      "recv_currency",
+      "amount_paid",
+      "pay_currency",
+      "payment_format",
+      "label",
+      "ts",
+      "t",
+      "src_id",
+      "dst_id"
+    ],
+    "missing_values": 0,
+    "duplicate_rows": 3,
+    "non_positive_amounts": 0,
+    "self_transfer_share": 0.1402423610822242,
+    "self_transfer_share_of_positives": 0.0017751479289940828,
+    "same_currency_share": 0.9862133843788282,
+    "cross_bank_share": 0.8403711644806845
+  },
+  "class_balance": {
+    "positives": 3380,
+    "rate": 0.0008319424551803309,
+    "by_split": {
+      "train": {
+        "rows": 3047216,
+        "positives": 2299,
+        "rate": 0.0007544591522228815
+      },
+      "val": {
+        "rows": 1015565,
+        "positives": 1081,
+        "rate": 0.0010644321141433585
+      }
+    },
+    "daily": [
+      {
+        "day": "2022-09-01",
+        "volume": 1114921,
+        "positives": 322,
+        "rate": 0.0002888097004182359
+      },
+      {
+        "day": "2022-09-02",
+        "volume": 754449,
+        "positives": 408,
+        "rate": 0.0005407920217271148
+      },
+      {
+        "day": "2022-09-03",
+        "volume": 207382,
+        "positives": 391,
+        "rate": 0.0018854095340964981
+      },
+      {
+        "day": "2022-09-04",
+        "volume": 207430,
+        "positives": 407,
+        "rate": 0.0019621076989827894
+      },
+      {
+        "day": "2022-09-05",
+        "volume": 482650,
+        "positives": 471,
+        "rate": 0.0009758624261887496
+      },
+      {
+        "day": "2022-09-06",
+        "volume": 482089,
+        "positives": 531,
+        "rate": 0.0011014563700893403
+      },
+      {
+        "day": "2022-09-07",
+        "volume": 482751,
+        "positives": 497,
+        "rate": 0.001029516251649401
+      },
+      {
+        "day": "2022-09-08",
+        "volume": 331109,
+        "positives": 353,
+        "rate": 0.0010661141799226236
+      }
+    ]
+  },
+  "by_payment_format": {
+    "Cheque": {
+      "rows": 1453042.0,
+      "positives": 253.0,
+      "share_of_rows": 0.35764713874560305,
+      "positive_rate": 0.00017411747217217397,
+      "share_of_positives": 0.07485207100591716
+    },
+    "Credit Card": {
+      "rows": 1031867.0,
+      "positives": 168.0,
+      "share_of_rows": 0.25398046313596523,
+      "positive_rate": 0.000162811680187466,
+      "share_of_positives": 0.04970414201183432
+    },
+    "Reinvestment": {
+      "rows": 481056.0,
+      "positives": 0.0,
+      "share_of_rows": 0.11840559459148794,
+      "positive_rate": 0.0,
+      "share_of_positives": 0.0
+    },
+    "ACH": {
+      "rows": 461588.0,
+      "positives": 2830.0,
+      "share_of_rows": 0.11361380295910609,
+      "positive_rate": 0.006131008605076389,
+      "share_of_positives": 0.8372781065088757
+    },
+    "Cash": {
+      "rows": 382311.0,
+      "positives": 86.0,
+      "share_of_rows": 0.09410081419599038,
+      "positive_rate": 0.00022494775196109972,
+      "share_of_positives": 0.02544378698224852
+    },
+    "Wire": {
+      "rows": 135605.0,
+      "positives": 0.0,
+      "share_of_rows": 0.03337738361974224,
+      "positive_rate": 0.0,
+      "share_of_positives": 0.0
+    },
+    "Bitcoin": {
+      "rows": 117312.0,
+      "positives": 43.0,
+      "share_of_rows": 0.028874802752105022,
+      "positive_rate": 0.000366543917075832,
+      "share_of_positives": 0.01272189349112426
+    }
+  },
+  "by_currency": {
+    "US Dollar": {
+      "rows": 1515439.0,
+      "positives": 1240.0,
+      "share_of_rows": 0.3730053379692383,
+      "positive_rate": 0.000818244746241848,
+      "share_of_positives": 0.3668639053254438
+    },
+    "Euro": {
+      "rows": 935029.0,
+      "positives": 895.0,
+      "share_of_rows": 0.2301450656582277,
+      "positive_rate": 0.0009571895631044599,
+      "share_of_positives": 0.26479289940828404
+    },
+    "Swiss Franc": {
+      "rows": 188164.0,
+      "positives": 126.0,
+      "share_of_rows": 0.04631408879779639,
+      "positive_rate": 0.0006696286218405221,
+      "share_of_positives": 0.03727810650887574
+    },
+    "Yuan": {
+      "rows": 171249.0,
+      "positives": 131.0,
+      "share_of_rows": 0.04215068446957884,
+      "positive_rate": 0.0007649679706158868,
+      "share_of_positives": 0.03875739644970414
+    },
+    "Shekel": {
+      "rows": 153760.0,
+      "positives": 72.0,
+      "share_of_rows": 0.03784599760607328,
+      "positive_rate": 0.0004682622268470343,
+      "share_of_positives": 0.021301775147928994
+    },
+    "Rupee": {
+      "rows": 152101.0,
+      "positives": 124.0,
+      "share_of_rows": 0.03743765661993595,
+      "positive_rate": 0.0008152477629995858,
+      "share_of_positives": 0.036686390532544376
+    },
+    "UK Pound": {
+      "rows": 144462.0,
+      "positives": 95.0,
+      "share_of_rows": 0.03555741744386419,
+      "positive_rate": 0.0006576123824950506,
+      "share_of_positives": 0.028106508875739646
+    },
+    "Yen": {
+      "rows": 124238.0,
+      "positives": 78.0,
+      "share_of_rows": 0.030579546374761523,
+      "positive_rate": 0.000627827234823484,
+      "share_of_positives": 0.023076923076923078
+    },
+    "Ruble": {
+      "rows": 123915.0,
+      "positives": 93.0,
+      "share_of_rows": 0.03050004418155938,
+      "positive_rate": 0.0007505144655610701,
+      "share_of_positives": 0.027514792899408284
+    },
+    "Bitcoin": {
+      "rows": 117293.0,
+      "positives": 43.0,
+      "share_of_rows": 0.028870126152504897,
+      "positive_rate": 0.0003666032926091071,
+      "share_of_positives": 0.01272189349112426
+    }
+  },
+  "amounts": {
+    "normal": {
+      "median": 1455.82,
+      "p90": 149464.53,
+      "p99": 14467573.67
+    },
+    "laundering": {
+      "median": 7528.165,
+      "p90": 129073.18599999997,
+      "p99": 27340707.090400007
+    }
+  },
+  "behaviour": {
+    "normal": {
+      "first_payment_between_pair": 0.23964348434658217,
+      "sender_has_no_earlier_payment": 0.12187192149777763,
+      "median_gap_seconds": 900.0,
+      "same_second_gap_share": 0.10672392482454215
+    },
+    "laundering": {
+      "first_payment_between_pair": 0.7627218934911243,
+      "sender_has_no_earlier_payment": 0.04497041420118343,
+      "median_gap_seconds": 60.0,
+      "same_second_gap_share": 0.49845105328376704
+    }
+  },
+  "new_pair_by_day": [
+    {
+      "day": "2022-09-01",
+      "normal": 0.6066549494481872,
+      "positive": 0.8105590062111802
+    },
+    {
+      "day": "2022-09-02",
+      "normal": 0.24018189992321373,
+      "positive": 0.7401960784313726
+    },
+    {
+      "day": "2022-09-03",
+      "normal": 0.10542970467315003,
+      "positive": 0.7979539641943734
+    },
+    {
+      "day": "2022-09-04",
+      "normal": 0.0998874521188467,
+      "positive": 0.8132678132678133
+    },
+    {
+      "day": "2022-09-05",
+      "normal": 0.04147422430259302,
+      "positive": 0.7346072186836518
+    },
+    {
+      "day": "2022-09-06",
+      "normal": 0.038938196437396946,
+      "positive": 0.7589453860640302
+    },
+    {
+      "day": "2022-09-07",
+      "normal": 0.03945016526560692,
+      "positive": 0.7323943661971831
+    },
+    {
+      "day": "2022-09-08",
+      "normal": 0.04610347204585858,
+      "positive": 0.7337110481586402
+    }
+  ],
+  "concentration": {
+    "top10_sender_share": 0.07789541203426914,
+    "positive_accounts": 4465
+  },
+  "findings": [
+    "Daily laundering counts are fairly steady (322 to 531 a day), but daily transaction volume swings from 207,382 to 1,114,921. The laundering RATE therefore moves mostly because normal volume changes (about 0.04% early, 0.10% late). Precision depends on this base rate, so figures from one period do not transfer automatically to another. A time-based split keeps the test honest about this.",
+    "84% of laundering cases use one payment format (ACH), against 11% of all transactions. A model can lean on this simulator property, so we test it with and without that feature.",
+    "76% of laundering transactions are the first payment between two accounts, against 24.0% of normal ones (3.2 times as often). Real customers pay new people far more often, so this signal is likely stronger here than in real data.",
+    "The median time since a sender's previous payment is 60 seconds for laundering and 900 for normal transactions, which motivates the timing and velocity features.",
+    "The share of normal transactions that are a first payment between two accounts falls from 61% on the first day to 5% on the last day, because payment history builds up. A history-based feature therefore behaves differently early and late in the data, which later periods (such as the test period) will show even more strongly.",
+    "14% of transactions are an account paying itself (for example currency conversion or reinvestment), and 0.2% of laundering cases are self-transfers.",
+    "Only 3,380 of 4,062,781 transactions (0.08%) are positive, so we report precision and recall at fixed alert budgets, not accuracy.",
+    "Data hygiene: 3 duplicate rows (a negligible share of rows)."
+  ]
+}
