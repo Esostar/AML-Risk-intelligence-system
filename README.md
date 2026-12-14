@@ -32,6 +32,8 @@ Model: gradient-boosted trees, 40 features, **without payment format or calendar
 | Calibration | mean predicted 0.181% vs observed 0.177%; Brier 0.00087 |
 | Account-level | 51.3% of laundering accounts alerted; 72.3% of alerted accounts were laundering accounts |
 
+- Removing the four counterparty-history features roughly halves test PR-AUC (0.652 to 0.327), so the model leans heavily on this signal. See `docs/MODEL_CARD.md`.
+
 | Alert budget | Alerts/day | Precision | Recall |
 |---|---|---|---|
 | top 0.01% | 10.1 | 1.000 | 0.056 |
